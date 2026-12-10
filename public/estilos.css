@@ -1,140 +1,283 @@
+/* ===== Programación Académica — estilo institucional ===== */
 :root {
-  --fondo: #0b1220;
-  --fondo-panel: #15203a;
-  --fondo-panel-claro: #1c2b4d;
-  --texto: #eaf0ff;
-  --texto-tenue: #9fb0d0;
-  --acento: #2f81f7;
-  --vivo: #ff4757;
-  --grabado: #27c498;
-  --borde: #263454;
+  --azul: #0d2b4e;          /* azul institucional profundo */
+  --azul-claro: #1b4a7e;
+  --dorado: #9a7b2e;        /* acento sobrio tipo sello */
+  --marfil: #f7f5f0;        /* fondo cálido, papel */
+  --blanco: #ffffff;
+  --tinta: #1a1a1a;
+  --gris: #5c6472;
+  --gris-claro: #e6e3dc;
+  --linea: #d9d5cc;
+  --vivo: #9a2a2a;          /* rojo sobrio para "en transmisión" */
+  --radio: 4px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body {
-  height: 100%;
-  background: var(--fondo);
-  color: var(--texto);
-  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
-}
+html, body { height: 100%; }
 
 body {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  /* Zona segura para televisores (overscan) */
-  padding: 1.5vw 2.5vw;
+  background: var(--marfil);
+  color: var(--tinta);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
 }
 
-/* ===== Barra superior ===== */
-.barra {
+/* ===== Encabezado ===== */
+.encabezado {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 1.2rem;
-  border-bottom: 2px solid var(--borde);
+  gap: 1rem;
+  padding: 1.1rem clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--azul);
+  color: var(--blanco);
+  border-bottom: 3px solid var(--dorado);
+}
+.encabezado__id { display: flex; align-items: center; gap: 1rem; }
+.escudo {
+  width: clamp(44px, 4vw, 60px);
+  height: clamp(44px, 4vw, 60px);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--dorado);
+  border-radius: 50%;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  color: var(--dorado);
+  letter-spacing: 0.02em;
+}
+.encabezado__textos h1 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.4vw, 2.3rem);
+  letter-spacing: 0.01em;
+}
+.encabezado__sub {
+  color: #c7d4e4;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.encabezado__fecha { text-align: right; line-height: 1.25; }
+.fecha-larga {
+  display: block;
+  color: #c7d4e4;
+  font-size: clamp(0.78rem, 1.1vw, 1.05rem);
+  text-transform: capitalize;
+}
+.hora {
+  display: block;
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.marca h1 { font-size: clamp(1.6rem, 2.6vw, 2.8rem); font-weight: 700; }
-.marca p  { color: var(--texto-tenue); font-size: clamp(0.9rem, 1.3vw, 1.3rem); margin-top: 0.2rem; }
-
-.reloj { text-align: right; }
-#hora { display: block; font-size: clamp(1.8rem, 3vw, 3.2rem); font-weight: 700; font-variant-numeric: tabular-nums; }
-.fecha { color: var(--texto-tenue); font-size: clamp(0.8rem, 1.2vw, 1.2rem); text-transform: capitalize; }
-
-/* ===== Panel "al aire ahora" ===== */
-.panel-ahora {
-  margin: 1.5rem 0;
-  padding: 1.6rem 2rem;
-  background: linear-gradient(135deg, #2a1420, var(--fondo-panel));
-  border: 2px solid var(--vivo);
-  border-radius: 16px;
+/* ===== Franja institucional ===== */
+.franja {
+  background: var(--azul-claro);
+  color: #dce6f2;
+  font-size: clamp(0.72rem, 1vw, 0.95rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.5rem 1rem;
 }
-.etiqueta-vivo {
+
+/* ===== Contenido ===== */
+.contenido {
+  flex: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* ===== Destacado "en transmisión" ===== */
+.destacado {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "etiqueta boton" "cuerpo boton";
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-left: 5px solid var(--vivo);
+  border-radius: var(--radio);
+  padding: 1.3rem 1.6rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 2px rgba(13, 43, 78, 0.06);
+}
+.destacado__etiqueta {
+  grid-area: etiqueta;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--vivo);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  font-size: clamp(0.8rem, 1.1vw, 1.1rem);
-  animation: latido 1.6s infinite;
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-@keyframes latido { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
-#ahora-titulo { font-size: clamp(1.4rem, 2.2vw, 2.4rem); margin: 0.5rem 0; }
-#ahora-info { color: var(--texto-tenue); font-size: clamp(0.95rem, 1.3vw, 1.3rem); }
-
-.btn-ver {
-  margin-top: 1rem;
+.punto {
+  width: 9px; height: 9px; border-radius: 50%;
   background: var(--vivo);
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  padding: 0.8rem 1.8rem;
-  font-size: clamp(1rem, 1.4vw, 1.4rem);
-  font-weight: 700;
-  cursor: pointer;
 }
-.btn-ver:hover, .btn-ver:focus { filter: brightness(1.15); outline: 3px solid #fff; }
+.destacado__cuerpo { grid-area: cuerpo; }
+.destacado__titulo {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+  margin-bottom: 0.2rem;
+}
+.destacado__info { color: var(--gris); font-size: clamp(0.9rem, 1.3vw, 1.1rem); }
+.destacado .boton { grid-area: boton; }
 
-/* ===== Lista de eventos ===== */
-.lista-seccion { flex: 1; margin-top: 1rem; }
-.titulo-lista { font-size: clamp(1.2rem, 1.8vw, 1.8rem); margin-bottom: 1rem; color: var(--texto-tenue); }
-
-.lista-eventos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+/* ===== Agenda ===== */
+.agenda__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 1rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 2px solid var(--azul);
 }
+.agenda__titulo {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  color: var(--azul);
+}
+.agenda__meta { color: var(--gris); font-size: clamp(0.75rem, 1vw, 0.95rem); }
 
-.tarjeta {
-  background: var(--fondo-panel);
-  border: 1px solid var(--borde);
-  border-left: 6px solid var(--acento);
-  border-radius: 12px;
-  padding: 1.2rem 1.4rem;
+.agenda__lista { display: flex; flex-direction: column; }
+
+/* Fila de evento: columna de horario + contenido */
+.evento {
+  display: grid;
+  grid-template-columns: clamp(92px, 11vw, 130px) 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.1rem 0.6rem;
+  border-bottom: 1px solid var(--linea);
   cursor: pointer;
-  transition: transform 0.12s, background 0.12s;
+  transition: background 0.12s;
 }
-.tarjeta:hover, .tarjeta:focus { background: var(--fondo-panel-claro); transform: translateY(-2px); outline: none; }
-.tarjeta.al-aire { border-left-color: var(--vivo); }
-.tarjeta.terminado { opacity: 0.5; }
+.evento:hover, .evento:focus-visible {
+  background: var(--blanco);
+  outline: none;
+}
+.evento:focus-visible { box-shadow: inset 3px 0 0 var(--dorado); }
+.evento.al-aire { background: #fbf6ef; box-shadow: inset 3px 0 0 var(--vivo); }
+.evento.terminado { opacity: 0.55; }
 
-.tarjeta-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
-.tarjeta-hora { font-weight: 700; font-size: clamp(1rem, 1.4vw, 1.4rem); font-variant-numeric: tabular-nums; }
+.evento__horario {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.evento__hora-ini { display: block; font-size: clamp(1.1rem, 1.6vw, 1.5rem); font-weight: 600; color: var(--azul); }
+.evento__hora-fin { display: block; font-size: clamp(0.75rem, 1vw, 0.9rem); color: var(--gris); }
 
-.insignia { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
-.insignia.vivo { background: rgba(255,71,87,0.18); color: var(--vivo); }
-.insignia.grabado { background: rgba(39,196,152,0.18); color: var(--grabado); }
+.evento__info { min-width: 0; }
+.evento__titulo {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  margin-bottom: 0.25rem;
+}
+.evento__detalle { color: var(--gris); font-size: clamp(0.85rem, 1.15vw, 1.05rem); }
+.evento__desc { color: var(--gris); font-size: clamp(0.8rem, 1.05vw, 0.98rem); margin-top: 0.15rem; }
 
-.tarjeta h3 { font-size: clamp(1.05rem, 1.5vw, 1.5rem); margin-bottom: 0.4rem; }
-.tarjeta .meta { color: var(--texto-tenue); font-size: clamp(0.85rem, 1.1vw, 1.1rem); }
+.etiqueta {
+  justify-self: end;
+  white-space: nowrap;
+  font-size: clamp(0.68rem, 0.95vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.etiqueta--vivo { color: var(--vivo); border-color: var(--vivo); background: #f9edec; }
+.etiqueta--grabado { color: var(--azul-claro); border-color: #bcd0e6; background: #eef4fb; }
 
-.cargando { color: var(--texto-tenue); }
+.vacio { color: var(--gris); padding: 1.5rem 0; }
+
+/* ===== Botones ===== */
+.boton {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  border-radius: var(--radio);
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.12s, color 0.12s;
+}
+.boton--primario { background: var(--azul); color: var(--blanco); }
+.boton--primario:hover, .boton--primario:focus-visible { background: var(--azul-claro); outline: 2px solid var(--dorado); outline-offset: 2px; }
+.boton--claro { background: transparent; color: var(--blanco); border-color: rgba(255,255,255,0.5); }
+.boton--claro:hover, .boton--claro:focus-visible { background: rgba(255,255,255,0.14); outline: none; }
 
 /* ===== Reproductor ===== */
 .reproductor {
   position: fixed; inset: 0; z-index: 50;
-  background: #000;
+  background: #0a1626;
   display: flex; flex-direction: column;
 }
-.btn-cerrar {
-  align-self: flex-start;
-  margin: 1rem;
-  background: rgba(255,255,255,0.12);
-  color: #fff; border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 8px; padding: 0.7rem 1.3rem;
-  font-size: 1.1rem; cursor: pointer;
+.reproductor__barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  background: var(--azul);
+  border-bottom: 2px solid var(--dorado);
 }
-.btn-cerrar:hover, .btn-cerrar:focus { background: rgba(255,255,255,0.25); outline: 2px solid #fff; }
-.video-contenedor { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 2rem 2rem; }
-#video { width: 100%; max-height: 82vh; background: #000; border-radius: 8px; }
-.reproductor-titulo { margin-top: 1rem; font-size: clamp(1.1rem, 1.6vw, 1.6rem); text-align: center; }
+.reproductor__titulo {
+  color: var(--blanco);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  font-weight: 600;
+}
+.reproductor__video {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(0.5rem, 2vw, 1.75rem);
+}
+#video {
+  width: 100%;
+  max-height: 100%;
+  background: #000;
+  border-radius: var(--radio);
+}
 
 /* ===== Pie ===== */
 .pie {
-  display: flex; justify-content: space-between;
-  padding-top: 1rem; margin-top: 1rem;
-  border-top: 2px solid var(--borde);
-  color: var(--texto-tenue); font-size: clamp(0.75rem, 1vw, 1rem);
+  padding: 0.9rem clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--azul);
+  color: #b9c6d8;
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  text-align: center;
 }
 
 .oculto { display: none !important; }
+
+/* Pantallas muy angostas: horario arriba del título */
+@media (max-width: 560px) {
+  .evento { grid-template-columns: 1fr auto; grid-template-areas: "horario etiqueta" "info info"; gap: 0.5rem 1rem; }
+  .evento__horario { grid-area: horario; text-align: left; }
+  .evento__info { grid-area: info; }
+  .etiqueta { grid-area: etiqueta; }
+  .destacado { grid-template-columns: 1fr; grid-template-areas: "etiqueta" "cuerpo" "boton"; }
+  .destacado .boton { justify-self: start; }
+}

@@ -56,8 +56,8 @@ async function cargarEventos() {
     render();
   } catch (err) {
     $("#lista-eventos").innerHTML =
-      '<p class="cargando">No se pudo cargar la programación (' +
-      err.message + "). Verifica que el servidor esté activo.</p>";
+      '<p class="vacio">No se pudo cargar la programación (' +
+      escapar(err.message) + ").</p>";
   }
 }
 
@@ -106,7 +106,7 @@ function render() {
   renderPanelAhora(alAire);
 
   if (eventos.length === 0) {
-    lista.innerHTML = '<p class="cargando">No hay eventos programados.</p>';
+    lista.innerHTML = '<p class="vacio">No hay eventos programados.</p>';
     return;
   }
 
@@ -114,31 +114,35 @@ function render() {
     const enVivo = esAlAire(ev, ahora);
     const term = yaTermino(ev, ahora);
 
-    const card = document.createElement("div");
-    card.className = "tarjeta" + (enVivo ? " al-aire" : "") + (term ? " terminado" : "");
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
+    const fila = document.createElement("div");
+    fila.className = "evento" + (enVivo ? " al-aire" : "") + (term ? " terminado" : "");
+    fila.tabIndex = 0;
+    fila.setAttribute("role", "button");
+    fila.setAttribute("aria-label", "Reproducir: " + ev.titulo);
 
-    const insigniaClase = ev.tipo === "vivo" ? "vivo" : "grabado";
-    const insigniaTexto = ev.tipo === "vivo" ? "En vivo" : "Grabado";
+    const etqClase = ev.tipo === "vivo" ? "etiqueta--vivo" : "etiqueta--grabado";
+    const etqTexto = ev.tipo === "vivo" ? "En vivo" : "Grabado";
+    const detalle = [ev.ponente, ev.sala].filter(Boolean).map(escapar).join(" · ");
 
-    card.innerHTML =
-      '<div class="tarjeta-cabecera">' +
-        '<span class="tarjeta-hora">' + soloHora(ev.inicio) + " – " + soloHora(ev.fin) + "</span>" +
-        '<span class="insignia ' + insigniaClase + '">' + insigniaTexto + "</span>" +
+    fila.innerHTML =
+      '<div class="evento__horario">' +
+        '<span class="evento__hora-ini">' + soloHora(ev.inicio) + "</span>" +
+        '<span class="evento__hora-fin">a ' + soloHora(ev.fin) + "</span>" +
       "</div>" +
-      "<h3>" + escapar(ev.titulo) + "</h3>" +
-      '<p class="meta">' + escapar(ev.ponente || "") +
-        (ev.sala ? " · " + escapar(ev.sala) : "") + "</p>" +
-      '<p class="meta">' + escapar(ev.descripcion || "") + "</p>";
+      '<div class="evento__info">' +
+        '<p class="evento__titulo">' + escapar(ev.titulo) + "</p>" +
+        (detalle ? '<p class="evento__detalle">' + detalle + "</p>" : "") +
+        (ev.descripcion ? '<p class="evento__desc">' + escapar(ev.descripcion) + "</p>" : "") +
+      "</div>" +
+      '<span class="etiqueta ' + etqClase + '">' + etqTexto + "</span>";
 
     const abrir = () => reproducir(ev);
-    card.addEventListener("click", abrir);
-    card.addEventListener("keydown", (e) => {
+    fila.addEventListener("click", abrir);
+    fila.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); }
     });
 
-    lista.appendChild(card);
+    lista.appendChild(fila);
   }
 }
 
@@ -147,10 +151,9 @@ function renderPanelAhora(ev) {
   if (!ev) { panel.classList.add("oculto"); return; }
   panel.classList.remove("oculto");
   $("#ahora-titulo").textContent = ev.titulo;
+  const detalle = [ev.ponente, ev.sala].filter(Boolean).join(" · ");
   $("#ahora-info").textContent =
-    (ev.ponente ? ev.ponente + " · " : "") +
-    soloHora(ev.inicio) + " – " + soloHora(ev.fin) +
-    (ev.sala ? " · " + ev.sala : "");
+    (detalle ? detalle + " · " : "") + soloHora(ev.inicio) + " a " + soloHora(ev.fin);
   $("#btn-ver-ahora").onclick = () => reproducir(ev);
 }
 

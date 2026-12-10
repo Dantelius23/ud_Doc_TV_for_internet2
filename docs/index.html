@@ -3,49 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parrilla de Conferencias</title>
+  <title>Programación Académica — Transmisiones Internet2 / CUDI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="estilos.css" />
 </head>
 <body>
-  <header class="barra">
-    <div class="marca">
-      <h1 id="titulo">Parrilla de Conferencias</h1>
-      <p id="subtitulo">Internet2 / CUDI</p>
+  <header class="encabezado">
+    <div class="encabezado__id">
+      <div class="escudo" aria-hidden="true">i2</div>
+      <div class="encabezado__textos">
+        <h1 id="titulo">Programación Académica</h1>
+        <p id="subtitulo" class="encabezado__sub">Transmisiones Internet2 / CUDI</p>
+      </div>
     </div>
-    <div class="reloj">
-      <span id="hora">--:--:--</span>
-      <span id="fecha" class="fecha">---</span>
+    <div class="encabezado__fecha">
+      <span id="fecha" class="fecha-larga">—</span>
+      <span id="hora" class="hora">--:--</span>
     </div>
   </header>
 
-  <main>
-    <section id="panel-ahora" class="panel-ahora oculto">
-      <span class="etiqueta-vivo">● AL AIRE AHORA</span>
-      <h2 id="ahora-titulo"></h2>
-      <p id="ahora-info"></p>
-      <button id="btn-ver-ahora" class="btn-ver">Ver ahora ▶</button>
+  <div class="franja" role="note">
+    Red Nacional de Educación e Investigación · Sala de transmisiones
+  </div>
+
+  <main class="contenido">
+    <section id="panel-ahora" class="destacado oculto" aria-live="polite">
+      <div class="destacado__etiqueta">
+        <span class="punto" aria-hidden="true"></span> En transmisión
+      </div>
+      <div class="destacado__cuerpo">
+        <h2 id="ahora-titulo" class="destacado__titulo"></h2>
+        <p id="ahora-info" class="destacado__info"></p>
+      </div>
+      <button id="btn-ver-ahora" class="boton boton--primario">Ver transmisión</button>
     </section>
 
-    <section class="lista-seccion">
-      <h2 class="titulo-lista">Programación de hoy</h2>
-      <div id="lista-eventos" class="lista-eventos">
-        <p class="cargando">Cargando programación…</p>
+    <section class="agenda">
+      <div class="agenda__cabecera">
+        <h2 class="agenda__titulo">Agenda del día</h2>
+        <span id="estado-actualizado" class="agenda__meta">—</span>
+      </div>
+      <div id="lista-eventos" class="agenda__lista">
+        <p class="vacio">Cargando programación…</p>
       </div>
     </section>
   </main>
 
-  <!-- Reproductor a pantalla completa -->
   <div id="reproductor" class="reproductor oculto">
-    <button id="btn-cerrar" class="btn-cerrar" aria-label="Cerrar">✕ Volver a la parrilla</button>
-    <div class="video-contenedor">
+    <div class="reproductor__barra">
+      <span id="reproductor-titulo" class="reproductor__titulo"></span>
+      <button id="btn-cerrar" class="boton boton--claro">Volver a la agenda</button>
+    </div>
+    <div class="reproductor__video">
       <video id="video" controls autoplay playsinline></video>
-      <h3 id="reproductor-titulo" class="reproductor-titulo"></h3>
     </div>
   </div>
 
   <footer class="pie">
-    <span id="estado-actualizado">—</span>
-    <span class="hint">La programación se actualiza automáticamente</span>
+    <span>Programación sujeta a cambios. La agenda se actualiza automáticamente.</span>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
