@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parrilla de Conferencias</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <h1 id="titulo">Parrilla de Conferencias</h1>
+      <p id="subtitulo">Internet2 / CUDI</p>
+    </div>
+    <div class="reloj">
+      <span id="hora">--:--:--</span>
+      <span id="fecha" class="fecha">---</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-ahora" class="panel-ahora oculto">
+      <span class="etiqueta-vivo">● AL AIRE AHORA</span>
+      <h2 id="ahora-titulo"></h2>
+      <p id="ahora-info"></p>
+      <button id="btn-ver-ahora" class="btn-ver">Ver ahora ▶</button>
+    </section>
+
+    <section class="lista-seccion">
+      <h2 class="titulo-lista">Programación de hoy</h2>
+      <div id="lista-eventos" class="lista-eventos">
+        <p class="cargando">Cargando programación…</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reproductor a pantalla completa -->
+  <div id="reproductor" class="reproductor oculto">
+    <button id="btn-cerrar" class="btn-cerrar" aria-label="Cerrar">✕ Volver a la parrilla</button>
+    <div class="video-contenedor">
+      <video id="video" controls autoplay playsinline></video>
+      <h3 id="reproductor-titulo" class="reproductor-titulo"></h3>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <span id="estado-actualizado">—</span>
+    <span class="hint">La programación se actualiza automáticamente</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
