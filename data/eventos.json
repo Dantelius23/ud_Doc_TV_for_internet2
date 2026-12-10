@@ -1,0 +1,67 @@
+{
+  "titulo": "Parrilla de Conferencias - Internet2 / CUDI",
+  "subtitulo": "Sala de transmisiones académicas",
+  "actualizado": "2026-12-10",
+  "eventos": [
+    {
+      "id": "ev-001",
+      "titulo": "Conferencia: Inteligencia Artificial en la Educación",
+      "descripcion": "Charla magistral sobre el uso de IA en entornos educativos y de investigación.",
+      "ponente": "Dra. Ana Martínez",
+      "sala": "Auditorio Virtual 1",
+      "inicio": "2026-12-10T09:00:00",
+      "fin": "2026-12-10T10:30:00",
+      "tipo": "vivo",
+      "fuente": "http://192.168.1.50:8080/vivo/canal1.m3u8",
+      "categoria": "Inteligencia Artificial"
+    },
+    {
+      "id": "ev-002",
+      "titulo": "Taller: Redes de Investigación y Internet2",
+      "descripcion": "Introducción a la infraestructura de redes académicas y colaboración remota.",
+      "ponente": "Ing. Carlos Ruiz",
+      "sala": "Auditorio Virtual 1",
+      "inicio": "2026-12-10T11:00:00",
+      "fin": "2026-12-10T12:30:00",
+      "tipo": "vivo",
+      "fuente": "http://192.168.1.50:8080/vivo/canal1.m3u8",
+      "categoria": "Redes"
+    },
+    {
+      "id": "ev-003",
+      "titulo": "Conferencia grabada: Ciberseguridad en Universidades",
+      "descripcion": "Grabación de la sesión sobre protección de datos e infraestructura crítica.",
+      "ponente": "Mtra. Laura Gómez",
+      "sala": "Contenido bajo demanda",
+      "inicio": "2026-12-10T13:00:00",
+      "fin": "2026-12-10T14:00:00",
+      "tipo": "grabado",
+      "fuente": "http://192.168.1.50:8080/videos/ciberseguridad.mp4",
+      "categoria": "Seguridad"
+    },
+    {
+      "id": "ev-004",
+      "titulo": "Panel: Computo de Alto Rendimiento (HPC)",
+      "descripcion": "Mesa redonda sobre supercómputo y su aplicación en la ciencia.",
+      "ponente": "Panel de expertos CUDI",
+      "sala": "Auditorio Virtual 2",
+      "inicio": "2026-12-10T15:00:00",
+      "fin": "2026-12-10T16:30:00",
+      "tipo": "vivo",
+      "fuente": "http://192.168.1.50:8080/vivo/canal2.m3u8",
+      "categoria": "HPC"
+    },
+    {
+      "id": "ev-005",
+      "titulo": "Conferencia grabada: Datos Abiertos en la Investigación",
+      "descripcion": "Grabación sobre ciencia abierta y repositorios institucionales.",
+      "ponente": "Dr. Miguel Ángel Torres",
+      "sala": "Contenido bajo demanda",
+      "inicio": "2026-12-10T17:00:00",
+      "fin": "2026-12-10T18:00:00",
+      "tipo": "grabado",
+      "fuente": "http://192.168.1.50:8080/videos/datos-abiertos.mp4",
+      "categoria": "Ciencia Abierta"
+    }
+  ]
+}

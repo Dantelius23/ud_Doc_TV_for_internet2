@@ -1,0 +1,11 @@
+# Contenido generado/servido en runtime (no versionar)
+/videos/
+/vivo/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
