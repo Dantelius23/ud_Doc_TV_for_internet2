@@ -7,6 +7,7 @@ const REFRESCO_ESTADO_MS = 15000; // recalcula "al aire" cada 15 s
 
 let eventos = [];
 let hlsActivo = null;
+let modoPages = false; // true cuando es la vista pública en GitHub Pages
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -51,6 +52,10 @@ async function cargarEventos() {
     if (data.demo) {
       lista = prepararDemo(lista);
     }
+
+    // Modo PAGES: vista pública en GitHub Pages. El video real está en el
+    // servidor local de las salas, no aquí; al reproducir se muestra un aviso.
+    modoPages = !!data.pages;
 
     eventos = lista.sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
     render();
@@ -164,6 +169,17 @@ function reproducir(ev) {
   $("#reproductor-titulo").textContent = ev.titulo;
   ocultarAviso();
 
+  // Vista pública (GitHub Pages): el video real reside en el servidor local
+  // de las salas. Aquí solo se muestra la ficha y un aviso.
+  if (modoPages) {
+    detenerHls();
+    video.removeAttribute("src");
+    video.load();
+    $("#reproductor").classList.remove("oculto");
+    mostrarAvisoPages(ev);
+    return;
+  }
+
   detenerHls();
 
   const esHls = /\.m3u8(\?.*)?$/i.test(fuente);
@@ -198,6 +214,20 @@ function mostrarAviso(ev) {
 function ocultarAviso() {
   const aviso = $("#aviso-formato");
   if (aviso) aviso.classList.add("oculto");
+}
+
+// Aviso para la vista pública: el video se reproduce en el servidor local.
+function mostrarAvisoPages(ev) {
+  const aviso = $("#aviso-formato");
+  if (!aviso) return;
+  const detalle = [ev.ponente, ev.categoria].filter(Boolean).map(escapar).join(" · ");
+  aviso.innerHTML =
+    "<strong>" + escapar(ev.titulo) + "</strong><br>" +
+    (detalle ? '<span class="aviso-detalle">' + detalle + "</span><br><br>" : "<br>") +
+    (ev.duracion ? "Duración: " + escapar(ev.duracion) + "<br><br>" : "") +
+    "Esta es la <b>vista pública</b> de la agenda. El video se reproduce desde " +
+    "el <b>servidor local</b> de las salas, no en esta página.";
+  aviso.classList.remove("oculto");
 }
 
 function cerrarReproductor() {
