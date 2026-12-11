@@ -162,6 +162,7 @@ function reproducir(ev) {
   const video = $("#video");
   const fuente = ev.fuente;
   $("#reproductor-titulo").textContent = ev.titulo;
+  ocultarAviso();
 
   detenerHls();
 
@@ -176,15 +177,37 @@ function reproducir(ev) {
   }
 
   $("#reproductor").classList.remove("oculto");
+  video.onerror = () => mostrarAviso(ev);
   video.play().catch(() => { /* algunos TV requieren interacción; el botón ya la provee */ });
+}
+
+function mostrarAviso(ev) {
+  const fmt = (ev.formato || "").toLowerCase();
+  const aviso = $("#aviso-formato");
+  if (!aviso) return;
+  aviso.innerHTML =
+    "<strong>No se pudo reproducir este video en el navegador.</strong><br>" +
+    (fmt && fmt !== "mp4"
+      ? "El archivo está en formato <b>." + escapar(fmt) +
+        "</b>, que muchos navegadores y televisores no reproducen. " +
+        "Conviértelo a <b>.mp4</b> con el script <code>convertir-a-mp4.sh</code> (ver README)."
+      : "Verifica que el archivo exista en la carpeta <code>videos/</code> y que el servidor esté activo.");
+  aviso.classList.remove("oculto");
+}
+
+function ocultarAviso() {
+  const aviso = $("#aviso-formato");
+  if (aviso) aviso.classList.add("oculto");
 }
 
 function cerrarReproductor() {
   const video = $("#video");
   video.pause();
+  video.onerror = null;
   detenerHls();
   video.removeAttribute("src");
   video.load();
+  ocultarAviso();
   $("#reproductor").classList.add("oculto");
 }
 

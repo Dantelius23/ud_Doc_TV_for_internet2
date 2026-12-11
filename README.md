@@ -16,16 +16,46 @@ red cableada. Permite consumo **simultáneo** en ambas salas, tanto de contenido
 ## Arquitectura
 
 ```
- Internet2 (CUDI) ──▶ Servidor local ──▶ Switch Gigabit ──▶ Sala 1 (Raspberry Pi ▶ TV Sony por HDMI)
-                       (parrilla +                      └──▶ Sala 2 (Raspberry Pi ▶ TV Sony por HDMI)
+ Internet2 (CUDI) ──▶ Servidor local ──▶ Switch Gigabit ──▶ Sala 1 (equipo HDMI ▶ TV Sony)
+                       (parrilla +                      └──▶ Sala 2 (equipo HDMI ▶ TV Sony)
                         videos + relay)
 ```
 
 > **Importante sobre los TV Sony KDL60R557A:** su navegador integrado es de 2013
 > y no reproduce bien video moderno. Por eso NO se usa el navegador del TV.
-> En cada TV se conecta por HDMI un dispositivo con navegador actual
-> (Raspberry Pi, Fire TV Stick o mini-PC) y **ese** abre la parrilla. El TV solo
-> actúa como pantalla.
+> En cada TV se conecta por HDMI un **equipo con navegador actual** y **ese**
+> abre la parrilla. El TV solo actúa como pantalla.
+>
+> Equipos válidos para conectar por HDMI (elige según lo disponible):
+> - Una **laptop o mini-PC** por sala (lo más simple si ya los tienen).
+> - Un **Fire TV Stick** o **Chromecast con Google TV** (opción económica).
+> - Una Raspberry Pi (si más adelante se consiguen).
+
+## Formatos de video (IMPORTANTE)
+
+Los navegadores reproducen de forma fiable **.mp4 (H.264 + AAC)**. Otros formatos
+dan problemas:
+
+| Formato | ¿Reproduce en navegador/TV? |
+|---------|------------------------------|
+| `.mp4`  | Sí, en todos. ✅ |
+| `.webm` | Solo en Chrome/Firefox; falla en Safari y varios TV. ⚠️ |
+| `.mkv`  | No en la mayoría de navegadores. ❌ |
+
+**Convierte tus .mkv y .webm a .mp4** antes de usarlos. El repositorio incluye un
+script que lo hace por lotes:
+
+```bash
+# 1. Copia convertir-a-mp4.sh a la carpeta que contiene tus videos
+# 2. Requiere ffmpeg instalado
+# 3. Ejecuta (en Windows, usar Git Bash o WSL):
+./convertir-a-mp4.sh "/ruta/a/Videos Parrilla"
+```
+
+Genera un `.mp4` junto a cada original (no borra los originales) y omite los que
+ya estén convertidos. Si abres un video en un formato no soportado, la parrilla
+muestra un aviso en pantalla indicando que debe convertirse (no se queda en
+negro).
 
 ## Estructura del proyecto
 
